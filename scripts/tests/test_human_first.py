@@ -132,7 +132,7 @@ class HumanFirstTests(unittest.TestCase):
         metadata=importer.import_document(source,self.root,"raw/documents/sample.md")
         self.assertEqual(source.read_bytes(),original)
         self.assertEqual(metadata["source_hash"],store.digest(original))
-        self.assertIn("Word body block 1",(self.root/metadata["source_path"]).read_text(encoding="utf-8"))
+        self.assertIn("正文块 1",(self.root/metadata["source_path"]).read_text(encoding="utf-8"))
         self.assertEqual(importer.import_document(source,self.root,"raw/documents/sample.md")["state"],"unchanged")
         with self.assertRaises(ValueError): importer.import_document(source,self.root,"../escape.md")
 
@@ -203,7 +203,7 @@ class HumanFirstTests(unittest.TestCase):
         self.target.write_text(card,encoding="utf-8")
         self.assertEqual(validator.validate_cards(self.root),[])
         raw=self.root/metadata["source_path"]
-        raw.write_text(raw.read_text(encoding="utf-8").replace("## Input text","## Changed text"),encoding="utf-8")
+        raw.write_text(raw.read_text(encoding="utf-8").replace("## 输入正文","## Changed text"),encoding="utf-8")
         self.assertTrue(any("hash mismatch" in item for item in validator.validate_cards(self.root)))
 
     def test_upstream_parser_and_local_resolution_do_not_guess(self):

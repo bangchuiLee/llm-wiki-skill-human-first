@@ -14,8 +14,9 @@ from zipfile import ZipFile
 from html.parser import HTMLParser
 
 from wiki_store import inside, digest, atomic_write, write_lock
+from note_properties import NAMES, wiki_language
 
-VERSION = "3.7.0"
+VERSION = "3.7.1"
 NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
       "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
       "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
@@ -171,7 +172,14 @@ def import_document(source: Path, root: Path, output: str, engine="native") -> d
     chunks, locator, warnings, converter = extract(source, engine)
     if not chunks or not any(text.strip() for _, text in chunks):
         raise ValueError("empty_result: no usable extracted text")
-    text = "\n\n".join("## " + label + "\n\n" + (value or "[No extracted text/value; inspect original]") for label, value in chunks) + "\n"
+    language = wiki_language(root)
+    def localized_label(label):
+        if language != "zh":
+            return label
+        return (label.replace("Word body block ", "正文块 ").replace("Slide ", "幻灯片 ")
+                .replace("Worksheet ", "工作表 ").replace("Page ", "页码 ")
+                .replace("Input text", "输入正文").replace("Converted text", "转换正文"))
+    text = "\n\n".join("## " + localized_label(label) + "\n\n" + (value or "[No extracted text/value; inspect original]") for label, value in chunks) + "\n"
     if digest(source.read_bytes()) != before:
         raise ValueError("Original changed during extraction; retry from a stable input")
     metadata = {"source_path": target.relative_to(root).as_posix(), "original_ref": str(source),
@@ -179,7 +187,7 @@ def import_document(source: Path, root: Path, output: str, engine="native") -> d
                 "extraction_method": "markitdown" if engine == "markitdown" else "native",
                 "locator_scheme": locator, "source_hash": before, "derived_text_hash": digest(text.encode()),
                 "converter_version": converter, "import_contract": VERSION, "warnings": warnings}
-    payload = ("---\n" + "\n".join(key + ": " + json.dumps(value, ensure_ascii=False)
+    payload = ("---\n" + "\n".join((NAMES.get(key, key) if language == "zh" else key) + ": " + json.dumps(value, ensure_ascii=False)
                for key, value in metadata.items()) + "\n---\n\n" + text).encode()
     with write_lock(root):
         if target.exists():

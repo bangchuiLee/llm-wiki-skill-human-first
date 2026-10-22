@@ -150,3 +150,7 @@
 先运行 `node ${SKILL_DIR}/scripts/check-links.js <wiki_root> --json`（lint-runner.sh 使用相同入口）。这是只读检查：同名裸链接列出全部候选，不猜目标；忽略代码示例，区别待创建与真正断链。加 --strict 时，数据错误退出 2，运行失败退出 1。来源信号统计另运行 source-signal-coverage.js；图片引用对照 raw/assets 实际文件检查。
 
 再运行 `python ${SKILL_DIR}/scripts/validate-reading-contract.py <wiki_root>`；检查实际阅读卡字段、raw 路径、正文哈希及原件可回溯性。历史卡片问题只报告，不自动重写。图谱仍使用现有引擎，同名冲突应先解决；本次没有迁移上游图谱格式。
+
+## 笔记属性中文化（3.7.1）
+
+中文知识库的自定义笔记属性使用中文名称（如标题、日期、文本路径、原件位置、原件哈希、来源引用），仅保留系统属性 tags、aliases、cssclasses。脚本兼容旧英文键，中文新输出自动转换；未知英文自定义键会阻止写入，需先补充明确中文名称。内部分析 JSON、缓存和导入器返回字段仍使用稳定的英文标识，不直接当作笔记属性名。原文与用户批注不翻译。

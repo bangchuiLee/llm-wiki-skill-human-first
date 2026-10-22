@@ -1,23 +1,23 @@
 ---
-title: "{{SOURCE_TITLE}}"
-date: {{DATE}}
+标题: "{{SOURCE_TITLE}}"
+日期: {{DATE}}
 tags:
   - type/综述
   - domain/{{DOMAIN}}
   - status/草稿
 aliases: []
-confidence: medium
-source_type: {{SOURCE_TYPE}}
-source_label: "{{SOURCE_LABEL}}"
-source_path: {{RAW_PATH}}
-original_ref: "{{ORIGINAL_REF}}"
-source_format: {{SOURCE_FORMAT}}
-extraction_method: {{EXTRACTION_METHOD}}
-locator_scheme: {{LOCATOR_SCHEME}}
-source_hash: "{{SOURCE_HASH}}"
-derived_text_hash: "{{DERIVED_TEXT_HASH}}"
-converter_version: "{{CONVERTER_VERSION}}"
-sources:
+置信度: medium
+来源类型: {{SOURCE_TYPE}}
+来源名称: "{{SOURCE_LABEL}}"
+文本路径: {{RAW_PATH}}
+原件位置: "{{ORIGINAL_REF}}"
+原件格式: {{SOURCE_FORMAT}}
+提取方式: {{EXTRACTION_METHOD}}
+定位方式: {{LOCATOR_SCHEME}}
+原件哈希: "{{SOURCE_HASH}}"
+派生正文哈希: "{{DERIVED_TEXT_HASH}}"
+转换器版本: "{{CONVERTER_VERSION}}"
+来源引用:
   - {{RAW_PATH}}
 ---
 

@@ -13,6 +13,7 @@
 - Treat `raw/` as complete input text. Do not rewrite it to record a user's new opinion.
 - Store interpretations, objections, practice notes, and questions on the matching reading card.
 - Keep the external original outside the vault and retain `original_ref`, `source_hash`, `extraction_method`, and locator metadata.
+- In Chinese vaults, write custom note properties in Chinese using `scripts/property-names.json`; keep `tags`, `aliases`, and `cssclasses` unchanged. English identifiers in this guide describe the internal API and legacy input, not new Chinese note property names.
 - Do not promote a user's personal interpretation into a source fact.
 - Update an entity, topic, or synthesis page only when the user asks to propagate the feedback.
 

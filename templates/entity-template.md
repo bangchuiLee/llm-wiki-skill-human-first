@@ -1,13 +1,13 @@
 ---
-title: "{{ENTITY_NAME}}"
-date: {{DATE}}
+标题: "{{ENTITY_NAME}}"
+日期: {{DATE}}
 tags:
   - type/实体
   - domain/{{DOMAIN}}
   - status/草稿
 aliases:
   - 
-confidence: medium
+置信度: medium
 ---
 # {{ENTITY_NAME}}
 

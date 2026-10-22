@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from wiki_store import inside, digest
+from note_properties import canonical_key, NAMES
 
 
 RULE_FILE = ".wiki-rules.md"
@@ -35,14 +36,17 @@ def metadata(text: str) -> dict:
         return {}
     values = {}
     for line in text.split("\n---", 1)[0].splitlines()[1:]:
-        match = re.match(r"^([a-z_]+):\s*(.*)$", line)
+        match = re.match(r"^([^\s:#]+):[ \t]*(.*)$", line)
         if match:
             value = match[2].strip()
             try:
                 value = json.loads(value)
             except (ValueError, TypeError):
                 value = value.strip("\"'")
-            values[match[1]] = value
+            key = canonical_key(match[1])
+            if key in values:
+                raise ValueError("Conflicting bilingual note property: " + key)
+            values[key] = value
     return values
 
 
@@ -113,7 +117,7 @@ def validate_contract(root: Path) -> list[str]:
 
     template = template_path.read_text(encoding="utf-8")
     for field in SOURCE_CARD_FIELDS:
-        if f"{field}:" not in template:
+        if f"{field}:" not in template and f"{NAMES.get(field, field)}:" not in template:
             errors.append(f"阅读卡模板缺少字段：{field}")
     for section, english in (("原文定位", "Original location"), ("我的批注与学习反馈", "My annotations and learning feedback")):
         if f"## {section}" not in template and f"## {english}" not in template:

@@ -138,3 +138,7 @@ This project is a customized derivative of [sdyckjq-lab/llm-wiki-skill](https://
 - Maintainer of this customized distribution: [bangchuiLee](https://github.com/bangchuiLee)
 
 For research, documentation, or public workflows, use [CITATION.cff](CITATION.cff).
+
+## Note property names (3.7.1)
+
+Chinese vaults store custom note properties in Chinese while retaining Obsidian tags, aliases and cssclasses. Readers accept legacy English keys; internal JSON remains stable. See scripts/property-names.json.

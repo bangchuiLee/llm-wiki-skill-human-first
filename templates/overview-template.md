@@ -1,13 +1,13 @@
 ---
-title: "{{TOPIC}} — 知识库总览"
-date: {{DATE}}
+标题: "{{TOPIC}} — 知识库总览"
+日期: {{DATE}}
 tags:
   - type/概念
   - domain/通用
   - status/草稿
 aliases:
   -
-confidence: medium
+置信度: medium
 ---
 # {{TOPIC}} — 知识库总览
 

@@ -12,8 +12,9 @@ import sys
 import tempfile
 import uuid
 from datetime import datetime, timezone
+from note_properties import localize_document, wiki_language, unknown_english_properties
 
-CONTRACT_VERSION = "human-first-3.7.0"
+CONTRACT_VERSION = "human-first-3.7.1"
 
 
 def digest(data: bytes) -> str:
@@ -151,13 +152,15 @@ def write_card(raw: Path, output: str, content: Path, *, feedback_only=False) ->
     target = inside(root / "wiki" / "sources", root / output)
     if target.suffix.lower() != ".md":
         raise ValueError("Reading cards must be Markdown")
-    proposed = content.read_text(encoding="utf-8")
+    proposed = localize_document(content.read_text(encoding="utf-8"), wiki_language(root))
+    if wiki_language(root) == "zh" and unknown_english_properties(proposed):
+        raise ValueError("Custom note property needs a Chinese name: " + ", ".join(unknown_english_properties(proposed)))
     with write_lock(root):
         old = target.read_bytes() if target.exists() else None
         if feedback_only:
             if old is None:
                 raise ValueError("Feedback update requires an existing reading card")
-            old_text = old.decode("utf-8").replace("\r\n", "\n")
+            old_text = localize_document(old.decode("utf-8").replace("\r\n", "\n"), wiki_language(root))
             before, after = feedback_block(old_text), feedback_block(proposed)
             if not before or not after:
                 raise ValueError("Feedback section missing")

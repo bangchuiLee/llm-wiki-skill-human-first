@@ -1,13 +1,13 @@
 ---
-title: "操作日志"
-date: {{DATE}}
+标题: "操作日志"
+日期: {{DATE}}
 tags:
   - type/日志
   - domain/通用
   - status/活跃
 aliases:
   - 日志
-confidence: high
+置信度: high
 ---
 # 操作日志
 

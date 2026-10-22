@@ -10,6 +10,18 @@ const SCAN_KINDS = [
   { subdir: "synthesis", pageType: "synthesis", applicable: false }
 ];
 
+const PROPERTY_NAMES = require('../property-names.json');
+const PROPERTY_INVERSE = Object.fromEntries(Object.entries(PROPERTY_NAMES).map(([key,value])=>[value,key]));
+function normalizeFrontmatter(text) {
+  const seen=new Set();
+  return text.replace(/^([^\s:#]+):/gm,(full,key)=>{
+    const canonical=PROPERTY_INVERSE[key]||key;
+    if (seen.has(canonical)) throw new Error('Conflicting bilingual note property: '+canonical);
+    seen.add(canonical);
+    return canonical+':';
+  });
+}
+
 function sortedUnique(values) {
   return Array.from(new Set(values)).sort();
 }
@@ -26,7 +38,7 @@ function extractFrontmatter(text) {
 
   return {
     hasFrontmatter: true,
-    frontmatter: match[1],
+    frontmatter: normalizeFrontmatter(match[1]),
     body: match[2]
   };
 }
@@ -66,7 +78,7 @@ function parseSourcesFrontmatter(frontmatter) {
     return { hasField: false, parsed: false, sources: [], signalAvailable: false };
   }
 
-  const lines = frontmatter.split(/\r?\n/);
+  const lines = normalizeFrontmatter(frontmatter).split(/\r?\n/);
 
   for (let index = 0; index < lines.length; index += 1) {
     const match = lines[index].match(/^sources:\s*(.*)$/);

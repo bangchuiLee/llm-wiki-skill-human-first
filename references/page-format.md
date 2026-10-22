@@ -6,19 +6,19 @@
 
 ```yaml
 ---
-title: "页面标题"
-date: YYYY-MM-DD
+标题: "页面标题"
+日期: YYYY-MM-DD
 tags:
   - type/<类型标签>
   - domain/<领域标签>
   - status/<状态标签>
 aliases:
   - 别名1
-confidence: <high|medium|low>
+置信度: <high|medium|low>
 ---
 ```
 
-必填字段：`title`、`date`、`tags`（type/domain/status 各至少一个）、`confidence`。
+必填字段：`标题`、`日期`、`tags`（type/domain/status 各至少一个）、`置信度`。
 
 ### 三层中文标签体系
 
@@ -54,3 +54,5 @@ confidence: <high|medium|low>
 2. 读取每个被引用的已有页面，在其 `## 相关页面` 段追加反向链接
 
 ---
+
+中文知识库的自定义属性名统一中文，tags、aliases、cssclasses 保留 Obsidian 原名。映射以 scripts/property-names.json 为准；旧英文键仅用于兼容读取。内部分析 JSON 和缓存标识不属于笔记属性。

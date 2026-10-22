@@ -1,13 +1,13 @@
 ---
-title: "知识库索引"
-date: {{DATE}}
+标题: "知识库索引"
+日期: {{DATE}}
 tags:
   - type/索引
   - domain/通用
   - status/活跃
 aliases:
   - 知识库索引
-confidence: high
+置信度: high
 ---
 # 知识库索引
 

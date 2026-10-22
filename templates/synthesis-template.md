@@ -1,13 +1,13 @@
 ---
-title: "{{TOPIC}} 结晶化"
-date: {{DATE}}
+标题: "{{TOPIC}} 结晶化"
+日期: {{DATE}}
 tags:
   - type/综述
   - domain/{{DOMAIN}}
   - status/草稿
 aliases:
   -
-confidence: medium
+置信度: medium
 ---
 # {{TOPIC}} 结晶化
 
