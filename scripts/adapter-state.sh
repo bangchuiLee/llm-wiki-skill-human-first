@@ -35,13 +35,17 @@ dependency_installed() {
   case "$dependency_type" in
     bundled)
       optional_root="$(resolve_optional_root)"
-      if [ -d "$optional_root/$dependency_name" ]; then
+      if [ -f "$optional_root/$dependency_name/SKILL.md" ] || [ -f "$PROJECT_ROOT/deps/$dependency_name/SKILL.md" ]; then
         return 0
       fi
       return 1
       ;;
     install_time)
-      command -v "$dependency_name" >/dev/null 2>&1
+      command -v "$dependency_name" >/dev/null 2>&1 && return 0
+      for optional_root in "$(resolve_optional_root)" "$PROJECT_ROOT/deps"; do
+        [ -f "$optional_root/$dependency_name/SKILL.md" ] && return 0
+      done
+      return 1
       ;;
     none)
       return 0
@@ -128,7 +132,7 @@ optional_hint() {
 
   case "$source_id" in
     web_article|x_twitter|zhihu_article)
-      printf '%s\n' '如需复用已登录的浏览器会话，可执行：open -na "Google Chrome" --args --remote-debugging-port=9222'
+      printf '%s\n' '如需复用已登录会话，请按当前系统启动获授权的 Chrome 调试入口；不读取或导出 Cookie'
       ;;
     wechat_article|youtube_video)
       printf '%s\n' "按 docs/OPTIONAL_ADAPTERS.md 安装 uv，再重新检查适配器状态"
@@ -202,8 +206,8 @@ EOF
             install_hint="$(default_install_hint "$source_id" "$adapter_name")"
           else
             state="available"
-            detail="${adapter_name} 已可用"
-            recovery_action="继续自动提取"
+            detail="${adapter_name} 入口预检通过（实际提取尚待运行验证）"
+            recovery_action="运行提取后检查实际结果"
             install_hint="-"
           fi
           ;;
@@ -216,12 +220,12 @@ EOF
           else
             state="available"
             if chrome_debug_ready; then
-              detail="${adapter_name} 已可用，且已检测到可复用的 Chrome 调试会话"
-              recovery_action="继续自动提取"
+              detail="${adapter_name} 入口预检通过（实际提取尚待运行验证），且已检测到可复用的 Chrome 调试会话"
+              recovery_action="运行提取后检查实际结果"
               install_hint="-"
             else
-              detail="${adapter_name} 已可用；未检测到 9222，将在需要时自动拉起临时浏览器"
-              recovery_action="继续自动提取；如需复用已登录会话，可先开启 Chrome 调试端口 9222"
+              detail="${adapter_name} 入口预检通过（实际提取尚待运行验证）；未检测到 9222，将在需要时自动拉起临时浏览器"
+              recovery_action="运行提取后检查实际结果；如需复用已登录会话，可先开启 Chrome 调试端口 9222"
               install_hint="$(optional_hint "$source_id")"
             fi
           fi
@@ -239,8 +243,8 @@ EOF
             install_hint="$(optional_hint "$source_id")"
           else
             state="available"
-            detail="${adapter_name} 已可用"
-            recovery_action="继续自动提取"
+            detail="${adapter_name} 入口预检通过（实际提取尚待运行验证）"
+            recovery_action="运行提取后检查实际结果"
             install_hint="-"
           fi
           ;;
@@ -252,8 +256,8 @@ EOF
             install_hint="$(default_install_hint "$source_id" "$adapter_name")"
           else
             state="available"
-            detail="${adapter_name} 已可用"
-            recovery_action="继续自动提取"
+            detail="${adapter_name} 入口预检通过（实际提取尚待运行验证）"
+            recovery_action="运行提取后检查实际结果"
             install_hint="-"
           fi
           ;;

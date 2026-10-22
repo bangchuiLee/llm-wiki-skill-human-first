@@ -29,3 +29,8 @@ coverage.xml
 htmlcov/
 work/
 outputs/
+
+# Human First recovery and local runtimes
+.wiki-history/
+.wiki-trash/
+.runtime/

@@ -23,4 +23,10 @@ GitHub does not currently detect a root-level upstream `LICENSE` file. This publ
 
 ## Maintainer Rule
 
+### Human First 3.7 selective update (2026-10-22)
+
+`scripts/lib/wikilink-parser.js` is copied from [sdyckjq-lab/llm-wiki-skill at efa2294dd7c00479f7d8463fef88812d2fd5d1bc](https://github.com/sdyckjq-lab/llm-wiki-skill/blob/efa2294dd7c00479f7d8463fef88812d2fd5d1bc/scripts/lib/wikilink-parser.js). That revision's root package.json declares MIT. The existing upstream attribution and MIT notice are retained. The integration in `scripts/check-links.js` is maintained locally; it does not import the workbench, graph engine, rename recovery implementation or Unicode 17 database. Its runtime-dependent Unicode comparisons are not equivalent to upstream's pinned portability rules.
+
+The document importer and recoverable store are maintained in this derivative. pypdf and MarkItDown are external runtime dependencies, not redistributed source or bundled adapters. Existing browser asset licenses remain unchanged.
+
 For every future bundled dependency, record: the exact local file or package, its exact upstream URL, its SPDX identifier, the retained license text, and any required notices. If any link in that chain is missing, keep the component external until it is resolved.

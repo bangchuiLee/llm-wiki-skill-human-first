@@ -107,9 +107,13 @@ bash scripts/adapter-state.sh check <source_id>
 
 The [optional adapter guide](docs/OPTIONAL_ADAPTERS.md) documents upstream sources, prerequisites, PATH checks, license checks, and fallbacks. It never asks users to put browser cookies, configuration, or personal material in this repository.
 
-### MarkItDown Roadmap
+### Document Import and Recoverable Maintenance (3.7)
 
-MarkItDown is not wired in yet. Its future adapter will run in an isolated Python environment: binary originals remain outside the vault, only derived Markdown is written to `raw/`, and the converter version, hash, extraction method, and page, slide, or worksheet locators are recorded.
+DOCX, PPTX and XLSX imports preserve paragraph, slide and cell locators; PDF extraction uses an already verified Python/PDF environment and records page locators. Originals stay outside the vault. Reading cards retain original and derived-text hashes, extraction methods and converter versions. Scans, charts and complex layouts still need OCR or native review.
+
+Reuse existing Python, LibreOffice and extraction tools before installing anything. An optional MarkItDown entrypoint is available; missing reliable locators are reported explicitly. See the [document import guide](docs/DOCUMENT_IMPORT.md).
+
+Recompilation preserves personal feedback, failed writes can restore the previous card, and removal retains a recoverable copy. Read-only link checks reuse the upstream parser to distinguish ambiguity, broken links and pending pages. The existing offline graph and reading-card style remain; this release does not include the separate workbench. See [Changelog](CHANGELOG.md).
 
 ## Positioning
 

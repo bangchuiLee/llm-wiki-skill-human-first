@@ -15,6 +15,8 @@ source_format: {{SOURCE_FORMAT}}
 extraction_method: {{EXTRACTION_METHOD}}
 locator_scheme: {{LOCATOR_SCHEME}}
 source_hash: "{{SOURCE_HASH}}"
+derived_text_hash: "{{DERIVED_TEXT_HASH}}"
+converter_version: "{{CONVERTER_VERSION}}"
 sources:
   - {{RAW_PATH}}
 ---

@@ -107,9 +107,13 @@ bash scripts/adapter-state.sh check <source_id>
 
 详见 [可选适配器指南](docs/OPTIONAL_ADAPTERS.md)。指南包含上游来源、安装前提、PATH 验证、许可证检查和失败回退，不会把浏览器 Cookie、配置或个人资料带进仓库。
 
-### MarkItDown 计划
+### 文件导入与可恢复维护（3.7）
 
-MarkItDown 尚未接入本版本。后续接入将使用隔离 Python 环境：原始二进制仍保留在 vault 外，只把派生 Markdown 写入 `raw/`，并记录转换器版本、哈希、提取方法及页码、幻灯片或工作表定位信息。
+DOCX、PPTX、XLSX 可以生成带段落、幻灯片和单元格定位的完整派生文本；PDF 使用已经验证的 Python/PDF 环境保留页级定位。原件始终留在 vault 外，阅读卡记录原件与正文哈希、提取方法和转换器版本。扫描件、图表与复杂版式仍需 OCR 或原生页面复核。
+
+新版本优先复用已经安装的 Python、LibreOffice 和提取工具，不因当前命令缺包就重复安装。MarkItDown 提供可选入口；没有可靠定位时明确标记缺口，不补造页码。详见 [文件导入指南](docs/DOCUMENT_IMPORT.md)。
+
+重编译保留“我的批注与学习反馈”，写入失败可以恢复旧卡；删除改为可恢复移除。只读链接检查吸收上游解析器，区分同名歧义、断链和待创建页面。现有离线图谱与中文阅读卡风格继续保留，本版不附带独立工作台。完整变化见 [Changelog](CHANGELOG.md)。
 
 ## 项目定位
 

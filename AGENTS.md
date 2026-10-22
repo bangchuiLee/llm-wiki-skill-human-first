@@ -22,6 +22,6 @@ Use page, slide, worksheet range, heading, or quotation anchors whenever availab
 
 ## Optional Capability Recovery
 
-For an optional source, run `bash scripts/adapter-state.sh check <source_id>` before extraction. When it reports a missing command or environment, follow [docs/OPTIONAL_ADAPTERS.md](docs/OPTIONAL_ADAPTERS.md): verify the upstream and license, install the recommended prerequisite and adapter through an approved mechanism, ensure its command is on `PATH`, and re-run the check. Do not claim an optional capability is available until that check reports `available`.
+For an optional source, run `bash scripts/adapter-state.sh check <source_id>` before extraction. When it reports a missing command or environment, follow [docs/OPTIONAL_ADAPTERS.md](docs/OPTIONAL_ADAPTERS.md): verify the upstream and license, reuse an existing verified runtime or install the prerequisite through an approved mechanism, then re-run the check. Treat `available` as preflight only; verify the actual extraction output before reporting success.
 
 If a listed implementation is intentionally unspecified, such as YouTube extraction, do not install a same-named package by guesswork. Select only a separately verified implementation and retain its provenance in the consuming project. Use the manual fallback when verification or installation is not possible.

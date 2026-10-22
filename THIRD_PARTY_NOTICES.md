@@ -10,3 +10,5 @@ The following browser-side graph assets are redistributed in `deps/`. Their comp
 | `rough.min.js` | RoughJS / Preet Shihn | MIT |
 
 Optional URL and YouTube adapters are not redistributed by this repository. `baoyu-url-to-markdown` is documented as an external integration; its upstream repository is MIT licensed (copyright Jim Liu), but it is intentionally installed separately.
+
+The wikilink parser in `scripts/lib/wikilink-parser.js` is from `sdyckjq-lab/llm-wiki-skill`, revision `efa2294dd7c00479f7d8463fef88812d2fd5d1bc`, under the upstream-declared MIT license. See `NOTICE` and `PROVENANCE.md` for attribution and revision evidence. No new browser assets are included in this update.

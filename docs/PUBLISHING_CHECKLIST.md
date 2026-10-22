@@ -7,13 +7,16 @@
 5. Run the tests:
 
    ```powershell
-   D:\python\python.exe scripts\tests\test_validate_reading_contract.py -v
+   python -m unittest discover -s scripts/tests -v
    ```
 
-6. Run the source-registry validation in a Bash-compatible shell:
+   Use a verified existing Python environment with pypdf and reportlab for PDF fixtures. Put TEMP/TMP/TMPDIR in an isolated project test directory. Do not install a second environment merely because the default Python lacks these packages.
+
+6. Run source-registry validation and read-only links in a Bash-compatible shell:
 
    ```bash
    bash scripts/source-registry.sh validate
+   node scripts/check-links.js <synthetic-test-vault> --strict --json
    ```
 
 7. Publish the repository as `llm-wiki` with the MIT license for original material only. Do not describe optional upstream adapters as bundled dependencies.
