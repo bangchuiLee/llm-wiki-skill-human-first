@@ -1,5 +1,7 @@
 ---
 标题: "{{TITLE}}"
+页面类型: query
+衍生内容: true
 日期: {{DATE}}
 tags:
   - type/概念
