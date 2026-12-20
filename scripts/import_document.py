@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 from html.parser import HTMLParser
 
-from wiki_store import inside, digest, atomic_write, write_lock
+from wiki_store import inside, digest, file_digest, atomic_write, write_lock
 from note_properties import NAMES, wiki_language
 
 VERSION = "3.7.1"
@@ -168,7 +168,7 @@ def import_document(source: Path, root: Path, output: str, engine="native") -> d
     target = inside(root / "raw", root / output)
     if target.suffix.lower() != ".md":
         raise ValueError("Derived output must be Markdown inside raw/")
-    before = digest(source.read_bytes())
+    before = file_digest(source)
     chunks, locator, warnings, converter = extract(source, engine)
     if not chunks or not any(text.strip() for _, text in chunks):
         raise ValueError("empty_result: no usable extracted text")
@@ -180,7 +180,7 @@ def import_document(source: Path, root: Path, output: str, engine="native") -> d
                 .replace("Worksheet ", "工作表 ").replace("Page ", "页码 ")
                 .replace("Input text", "输入正文").replace("Converted text", "转换正文"))
     text = "\n\n".join("## " + localized_label(label) + "\n\n" + (value or "[No extracted text/value; inspect original]") for label, value in chunks) + "\n"
-    if digest(source.read_bytes()) != before:
+    if file_digest(source) != before:
         raise ValueError("Original changed during extraction; retry from a stable input")
     metadata = {"source_path": target.relative_to(root).as_posix(), "original_ref": str(source),
                 "source_format": {"md": "markdown", "txt": "text", "htm": "html"}.get(source.suffix[1:].lower(), source.suffix[1:].lower()),

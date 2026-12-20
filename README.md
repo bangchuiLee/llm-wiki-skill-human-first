@@ -4,6 +4,8 @@
 
 **让外部资料成为你和 AI 都能读、能质疑、能持续维护的 Obsidian 知识库。**
 
+3.8 支持[外部书库按需阅读](references/selective-reading.md)。可先定位单页、阅读顺序项或文本片段，无需把整本书搬进知识库。
+
 [English](README.en.md) · [安装](#60-秒开始) · [工作流](#从资料到理解) · [给-agent-的约束](#给-agent-的约束) · [许可证与致谢](#许可证与致谢)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f766e.svg)](LICENSE)

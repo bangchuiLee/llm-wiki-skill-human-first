@@ -1,6 +1,6 @@
 ---
 name: llm-wiki
-version: 3.7.1
+version: 3.8.0
 author: sdyckjq-lab
 license: MIT
 description: |
@@ -41,6 +41,7 @@ metadata:
 | 用户要做什么 | 读取与入口 |
 |---|---|
 | 新建知识库 | 下方初始化；按需读页面格式 |
+| 外部书库、长文试读、资料选课、时效复核 | [按需阅读](references/selective-reading.md)。只读定位，片段不能作为全文入库；文件未变不代表规则仍然有效 |
 | 消化文章/文件/粘贴文本、更新阅读反馈 | [ingest](references/ingest.md)；PDF/Office 先读 [文件导入](docs/DOCUMENT_IMPORT.md) |
 | 批量整理明确文件夹 | [batch](references/batch.md)，每个文件走 ingest |
 | 查询、深度报告、对比、时间线 | [query/digest](references/query-digest.md) |

@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use llm-wiki skill Human First in research, documentation, or a public workflow, please cite it."
 type: software
 title: "llm-wiki skill Human First"
-version: "3.6.2"
-date-released: "2026-07-15"
+version: "3.8.0"
+date-released: "2026-12-20"
 license: "MIT"
 authors:
   - name: "sdyckjq-lab"

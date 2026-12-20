@@ -4,6 +4,8 @@
 
 **An Obsidian knowledge base that people and AI agents can both read, question, and maintain.**
 
+3.8 adds [selective reading](references/selective-reading.md). Preview one PDF page, EPUB spine item or text window without importing the book into a vault.
+
 [中文](README.md) · [Install](#start-in-60-seconds) · [Workflow](#from-source-to-understanding) · [Agent rules](#rules-for-agents) · [License and credits](#license-and-credits)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f766e.svg)](LICENSE)

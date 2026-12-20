@@ -21,6 +21,14 @@ def digest(data: bytes) -> str:
     return "sha256:" + hashlib.sha256(data).hexdigest()
 
 
+def file_digest(path: Path) -> str:
+    state = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            state.update(block)
+    return "sha256:" + state.hexdigest()
+
+
 def inside(root: Path, path: Path) -> Path:
     path = path.resolve()
     path.relative_to(root.resolve())
@@ -75,7 +83,7 @@ def update_cache(root: Path, raw: Path, output: Path) -> None:
     data = read_cache(root)
     data["version"] = 2
     data["entries"][raw_key(root, raw)] = {
-        "hash": digest(raw.read_bytes()),
+        "hash": file_digest(raw),
         "context_hash": context_hash(root),
         "source_page": output.relative_to(root).as_posix(),
         "ingested_at": datetime.now(timezone.utc).isoformat(),
@@ -88,7 +96,7 @@ def cache_check(raw: Path) -> str:
     entry = read_cache(root)["entries"].get(raw_key(root, raw))
     if not entry:
         return "MISS:no_entry"
-    if entry.get("hash") != digest(raw.read_bytes()):
+    if entry.get("hash") != file_digest(raw):
         return "MISS:hash_changed"
     if entry.get("context_hash") != context_hash(root):
         return "MISS:context_changed"
